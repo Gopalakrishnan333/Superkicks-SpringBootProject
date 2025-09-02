@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Login Form</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="login">
+
+<form class="login-form" th:action="@{/login}" method="post">
+    <h2>SIGN IN</h2>
+
+    <label class="login_username">User Name</label>
+    <input class="login_input" type="text" name="username" placeholder="Enter username" required> <br>
+
+    <label class="login_password">Password</label>
+    <input class="login_input" type="password" name="password" placeholder="Enter password" required> <br>
+
+    <button class="login_submit" type="submit">Sign In</button>
+
+    <p class="login_register">
+        Don’t have an account?
+        <a th:href="@{/register/page}">Sign Up</a>
+    </p>
+
+    <p th:if="${param.error}" class="login-error">⚠️ Login Failed. Invalid username or password</p>
+    <p th:if="${param.logout}" class="login-logout">✅ You have been logged out.</p>
+</form>
+
+</body>
+</html>

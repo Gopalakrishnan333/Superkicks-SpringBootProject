@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shoe Store</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="index">
+
+<!-- ===== TOP ===== -->
+
+
+<div class="top">
+    <div class="top_logo">SUPERKICKS</div>
+</div>
+
+
+<!-- ===== NAVBAR ===== -->
+<header>
+    <div class="logo">
+        <img class="sk" th:src="@{'/trends-images/' + logo.png}" alt="logo">
+    </div>
+    <nav>
+        <a th:href="@{/home}">Home</a>
+        <a th:href="@{/cart}">Shop</a>
+        <a th:href="@{/account}">Account</a>
+        <a th:href="@{/blog}">Blog</a>
+    </nav>
+    <div class="icons">
+        <a th:href="@{/wishlist}"><i class="fa-regular fa-heart"></i></a>
+        <a th:href="@{/cart}"><i class="fa-solid fa-bag-shopping"></i></a>
+        <a th:href="@{/login}"><i class="fa-regular fa-user"></i></a>
+    </div>
+</header>
+
+<!-- ===== SEARCH BAR ===== -->
+<div class="search-bar">
+    <form th:action="@{/search}" method="get">
+        <input type="text" name="query" placeholder="Search collections here...">
+        <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+    </form>
+</div>
+
+<!-- ===== HERO SECTION ===== -->
+<section class="hero">
+    <div class="hero-text">
+        <h2>new designs<br>with street <br> culture.</h2>
+    </div>
+    <div class="hero-image">
+        <img th:src="@{'/trends-images/' + banner.webp}" alt="Shoes">
+    </div>
+</section>
+
+
+<!-- ===== CATEGORIES ===== -->
+<section class="categories" >
+    <h2>CATEGORIES</h2>
+    <div class="category-grid">
+        <a th:href="@{/shop/men}">
+            <img th:src="@{'/trends-images/' + men.jpg}" alt="Men's">
+            <span>MEN'S</span>
+        </a>
+
+        <a th:href="@{/shop/women}">
+            <img th:src="@{'/trends-images/' + women.jpg}" alt="Women's">
+            <span>WOMEN'S</span>
+        </a>
+
+        <a th:href="@{/shop/kid}">
+            <img th:src="@{'/trends-images/' + kid.jpg}" alt="Kids">
+            <span>KIDS</span>
+        </a>
+    </div>
+</section>
+
+<!-- ===== TRENDING PRODUCTS ===== -->
+<section class="trending">
+    <h2>TRENDING PRODUCTS</h2>
+    <div>
+        <a class="productlist_cart" th:if="${userRole == 'ADMIN'}"  th:href="@{/trend/add}">Add Trending Products</a>
+    </div>
+    <div class="product-carousel">
+
+        <div class="product" th:each="trendingProduct : ${trendingProducts}">
+            <div class="product-slider">
+
+                <div class="slider-container">
+                    <div class="slider">
+                        <div class="product-item">
+                            <img class="product-item-image" th:src="@{'/trends-images/' + ${trendingProduct.trend_image}}" alt="trends_images">
+
+                            <h3 th:text="${trendingProduct.trend_name}"></h3>
+                            <p th:text="${trendingProduct.trend_description}"></p>
+                            <span th:text="'$' + ${trendingProduct.trend_price}"></span>
+
+                            <div class="product-actions">
+                                <a  class="cart-btn" th:href="@{'/trend_add_to_cart/' + ${trendingProduct.id}}"><i class="fa-solid fa-bag-shopping"></i></a>
+                                <a class="cart-btn" th:if="${userRole == 'ADMIN'}" th:href="@{'/home/delete/' + ${trendingProduct.id}}" ><i class="fa-solid fa-trash"></i></a>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+
+<footer>
+    <div class="footer-top">
+        <h2>BRAND NAME / LOGO</h2>
+        <div class="social-icons">
+            <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        </div>
+        <form class="subscribe-form">
+            <input type="email" placeholder="Enter your email">
+            <button type="submit">SUBSCRIBE</button>
+        </form>
+    </div>
+
+    <div class="footer-links">
+        <div>
+            <h4>ABOUT US</h4>
+            <a th:href="@{/cart}">Shop</a>
+            <a href="#">Facebook</a>
+            <a th:href="@{/login}">Login</a>
+        </div>
+        <div>
+            <h4>CUSTOMER</h4>
+            <a href="#">Shipping</a>
+            <a href="#">Returns</a>
+            <a href="#">Privacy & Policy</a>
+        </div>
+        <div>
+            <h4>ACCOUNT</h4>
+            <a th:href="@{/login}">Sign In</a>
+            <a th:href="@{/cart}">Cart</a>
+            <a th:href="@{/account}">My Account</a>
+        </div>
+        <div>
+            <h4>HELP</h4>
+            <a href="#">FAQ</a>
+            <a href="#">My Orders</a>
+            <a href="#">Delivery Terms</a>
+        </div>
+    </div>
+</footer>
+
+<div class="container19">
+    <p> © 2025 ShoeStore. All rights reserved By Yogesh K.</p>
+</div>
+</body>
+</html>
+

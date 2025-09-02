@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shoe Cart 🛒</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="cart">
+<!-- Header -->
+<header class="cart_header">
+    <h1>🛒 Your Shopping Cart</h1>
+    <a th:href="@{/home}" class="cart_home-btn">🏠 Homepage</a>
+</header>
+
+<!-- Cart Section -->
+<section class="cart_cart-container">
+    <!-- Example Cart Item -->
+    <div class="cart_cart-item" th:each="item : ${cartItems}">
+
+
+        <img th:if="${item.cartCategory == 'trend'}" th:src="@{'/trends-images/' + ${item.cart_image}}" alt="Trend Shoe">
+        <img th:if="${item.cartCategory == 'men'}" th:src="@{'/mens-images/' + ${item.cart_image}}" alt="Men Shoe">
+        <img th:if="${item.cartCategory == 'women'}" th:src="@{'/womens-images/' + ${item.cart_image}}" alt="Women Shoe">
+        <img th:if="${item.cartCategory == 'kid'}" th:src="@{'/kids-images/' + ${item.cart_image}}" alt="Kid Shoe">
+
+
+        <div class="cart_details">
+            <h2 th:text="${item.cart_name}"></h2>
+            <h3 class="desc"> Qty: <p th:text="${item.cart_quantity}"></p> </h3>
+            <p class="price" th:text="${item.cart_amount}"></p>
+
+            <div class="cart_options">
+                <label>Size:</label>
+                <select>
+                    <option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
+                </select>
+
+            </div>
+
+            <div class="cart_btn-group">
+                <a class="cart_qun-btn" th:href="@{'/increase-quantity_trend/' + ${item.id}}"> Quantity</a>
+                <a class="cart_buy-btn" th:href="@{/cart/confirmation}">Buy Now</a>
+                <a class="cart_delete-btn" th:href="@{'/cart/delete/' + ${item.id}}">Remove</a>
+
+<!--                <a class="cart_quantity-increase" th:href="@{'/increase-quantity/' + ${item.id}}">➕ Quantity</a>-->
+<!--                <a class="cart_delete" th:href="@{'/cart/delete/' + ${item.id}}">❌ Delete</a>-->
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<!-- Checkout Summary -->
+<!--<section class="cart_checkout">-->
+<!--    <h2>Order Summary</h2>-->
+<!--    <p>Subtotal: <span id="subtotal">₹11,498</span></p>-->
+<!--    <p>Shipping: <span>₹200</span></p>-->
+<!--    <hr>-->
+<!--    <p class="cart_total">Total: <span id="total">₹11,698</span></p>-->
+<!--    <button cart_class="checkout-btn">Proceed to Checkout</button>-->
+<!--</section>-->
+
+
+<!-- Footer -->
+<footer class="cart_footer">
+    <p>© 2025 ShoeStore. All rights reserved.</p>
+</footer>
+</body>
+</html>

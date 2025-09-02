@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Register Form</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="login">
+
+<form class="login-form"th:action="@{/register/page}" th:object="${userPage}" method="post">
+    <h2>SIGN UP</h2>
+
+    <label class="login_username">Full Name</label>
+    <input class="login_input" type="text" th:field="*{name}" placeholder="Enter your full name" required> <br>
+
+    <label class="login_username">Email</label>
+    <input class="login_input" type="email" th:field="*{email}" placeholder="Enter your email" required> <br>
+
+    <label class="login_username">Username</label>
+    <input class="login_input" type="text" th:field="*{username}" placeholder="Choose a username" required> <br>
+
+    <label class="login_password">Password</label>
+    <input class="login_input" type="password" th:field="*{password}" placeholder="Enter a password" required> <br>
+
+    <label class="login_password">Role</label>
+    <select class="login_input" th:field="*{role}">
+        <option value="ROLE">ROLE</option>
+        <option value="USER">USER</option>
+        <option value="ADMIN">ADMIN</option>
+    </select>
+
+    <button class="login_submit" type="submit">Sign Up</button>
+
+    <p class="login_register">
+        Already have an account?
+        <a th:href="@{/login}">Sign In</a>
+    </p>
+
+    <p th:if="${param.error}" class="login-error">⚠️ Registration failed. Please try again.</p>
+    <p th:if="${param.success}" class="login-logout">✅ Registration successful! Please login.</p>
+</form>
+
+</body>
+</html>

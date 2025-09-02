@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shoe Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script src="/js/categories.js " defer></script>
+</head>
+<body class="productlist">
+
+
+<!-- Navbar -->
+<header class="productlist_navbar">
+    <a class="productlist_home-btn" th:href="@{/home}">🏠 Home</a>
+    <div class="productlist_logo">SUPERKICKS</div>
+    <input type="productlist_text" placeholder="Search shoes..." class="productlist_search-box">
+    <a class="productlist_cart" th:href="@{/cart}">&#128722; View Cart</a>
+</header>
+
+<!-- ---------------  -->
+<!-- CATEGORY SLIDER   -->
+<!-- ----------------- -->
+
+<div class="sliderstyle">
+    <div class="category-slider">
+        <div class="slider-container">
+            <div class="slider">
+                <div class="category-item">
+                    <img th:src="@{'/kids-images/' + img1.jpg}" alt="Flats">
+                    <p>Flats</p>
+                </div>
+                <div class="category-item">
+                    <img th:src="@{'/kids-images/' + img2.jpg}" alt="New Arrivals">
+                    <p>New Arrivals</p>
+                </div>
+                <div class="category-item">
+                    <img th:src="@{'/kids-images/' + img3.jpg}" alt="Bestsellers">
+                    <p>Bestsellers</p>
+                </div>
+                <div class="category-item">
+                    <img th:src="@{'/kids-images/' + img4.jpg}" alt="Monsoon Collection">
+                    <p>Monsoon-Collection</p>
+                </div>
+                <div class="category-item">
+                    <img th:src="@{'/kids-images/' + img5.jpg}" alt="Comfy Homewear">
+                    <p>Comfy-Homewear</p>
+                </div>
+                <div class="category-item">
+                    <img th:src="@{'/kids-images/' + img6.jpg}" alt="Slides">
+                    <p>Slides</p>
+                </div>
+                <div class="category-item">
+                    <img th:src="@{'/kids-images/' + img14.webp}" alt="Festive">
+                    <p>Festive</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<main>
+    <h1 class="productlist_section-title">Kids Footwear's</h1>
+    <a class="productlist_add" th:if="${userRole == 'ADMIN'}"  th:href="@{/kid/add}">Add Kids Products</a>
+    <div class="productlist_product-grid">
+
+        <!-- Product Card -->
+        <div class="productlist_product-card" th:each="kidProduct : ${kidProducts}">
+            <div class="productlist_list">
+                <img th:src="@{'/kids-images/' + ${kidProduct.kid_image}}" alt="Shoe">
+                <h3 class="productlist_brand" th:text="${kidProduct.kid_name}">Asics</h3>
+                <p class="productlist_desc" th:text="${kidProduct.kid_description}"></p>
+                <p class="productlist_price" th:text="${kidProduct.kid_price}"></p>
+
+                <!-- Buttons -->
+                <div class="productlist_btn-group">
+
+                    <a class="productlist_add-cart" th:href="@{'/kid_add_to_cart/' + ${kidProduct.id}}">Add to Cart</a>
+                    <a class="productlist_delete-btn" th:if="${userRole == 'ADMIN'}" th:href="@{'/kid/delete/' + ${kidProduct.id}}">Delete</a>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</main>
+</body>
+<script th:src="script.js">
+
+    // Add to Cart
+    document.querySelectorAll(".productlist_add-cart").forEach(button => {
+      button.addEventListener("click", () => {
+        cartCount++;
+        cartDisplay.textContent = cartCount;
+        alert("Added to cart!");
+      });
+    });
+
+    // Delete Product
+    document.querySelectorAll(".productlist_delete").forEach(button => {
+      button.addEventListener("click", (e) => {
+        const card = e.target.closest(".product-card");
+        card.remove();
+      });
+    });
+
+</script>
+</html>
